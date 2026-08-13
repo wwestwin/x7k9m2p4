@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>烟台 · 自驾带狗之旅</title>
+<style>
+  :root {
+    --primary: #1a7a6d;
+    --primary-light: #e8f5f2;
+    --accent: #e8785a;
+    --accent-light: #fef0eb;
+    --bg: #faf8f5;
+    --card: #ffffff;
+    --text: #2d3436;
+    --text-secondary: #8c9195;
+    --border: #eee;
+    --warn-bg: #fff8f0;
+    --warn-border: #e8a87c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    letter-spacing: 0.02em;
+    line-height: 1.75;
+    padding-bottom: 40px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1a7a6d 0%, #2d9cdb 100%);
+    color: white;
+    padding: 32px 20px 28px;
+    text-align: center;
+  }
+  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .header .sub { font-size: 14px; opacity: 0.9; }
+
+  /* Section & Card */
+  .section { margin: 16px; }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .card-header {
+    padding: 16px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .card-header .icon { margin-right: 8px; }
+  .card-header .arrow {
+    transition: transform 0.25s;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .card-header.open .arrow { transform: rotate(180deg); }
+  .card-body { display: none; }
+  .card-body.show { display: block; }
+  .card-content { padding: 0 20px 20px; }
+
+  /* Banner */
+  .card-banner { width: 100%; height: 150px; background-size: cover; background-position: center; }
+
+  /* Badge */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 500; }
+  .badge-teal { background: var(--primary-light); color: var(--primary); }
+  .badge-coral { background: var(--accent-light); color: var(--accent); }
+
+  /* Callout */
+  .callout { display: flex; gap: 10px; padding: 12px 14px; border-radius: 8px; border-left: 4px solid; margin: 12px 0; font-size: 13px; line-height: 1.6; }
+  .callout.info { background: var(--primary-light); border-left-color: var(--primary); }
+  .callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
+  .callout.danger { background: #fde8e8; border-left-color: #d63b3b; }
+  .callout .callout-icon { flex-shrink: 0; font-size: 16px; }
+  .callout .callout-text { flex: 1; }
+
+  /* Info Grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 12px;
+    font-size: 14px;
+  }
+  .info-grid .label { color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+
+  /* Timeline */
+  .timeline { padding-left: 0; list-style: none; }
+  .timeline li {
+    position: relative;
+    padding: 10px 0 10px 24px;
+    font-size: 14px;
+    border-left: 2px solid var(--border);
+    margin-left: 8px;
+  }
+  .timeline li:last-child { border-left-color: transparent; }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 16px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+  .timeline .time { font-weight: 600; color: var(--primary); }
+
+  /* Nav Buttons */
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    margin: 4px 4px 4px 0;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.2s;
+  }
+  .nav-btn:active { opacity: 0.7; }
+  .nav-btn.primary { background: var(--accent); color: white; }
+  .nav-btn.secondary { background: var(--primary); color: white; }
+  .nav-btn.outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+
+  /* Stop Card */
+  .stop-card {
+    background: var(--primary-light);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .stop-card .stop-title { font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .stop-card .stop-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+
+  /* Fuel Stage */
+  .fuel-stage {
+    background: #f5f5f3;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .fuel-stage .stage-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .fuel-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  .fuel-item .star { color: var(--accent); }
+
+  /* Food Card */
+  .food-card {
+    background: #fafaf8;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .food-card .food-name { font-weight: 600; font-size: 14px; }
+  .food-card .food-area { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .food-card .food-desc { font-size: 13px; margin-top: 6px; }
+
+  /* Pet Card */
+  .pet-card {
+    border-radius: 12px;
+    padding: 14px;
+    margin: 10px 0;
+  }
+  .pet-card.yes { background: var(--primary-light); border-left: 4px solid var(--primary); }
+  .pet-card .pet-card-name { font-weight: 600; font-size: 14px; }
+  .pet-card .pet-card-note { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* Checklist */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 10px 0;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .checklist input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+  }
+  .checklist li.checked > span { color: var(--text-secondary); }
+
+  /* Misc */
+  h3 { font-size: 15px; font-weight: 600; margin: 16px 0 8px; color: var(--text); }
+  .text-sm { font-size: 13px; }
+  .svc-info { font-size: 12px; color: var(--text-secondary); display: block; margin-top: 2px; }
+  .svc-info s { opacity: 0.5; }
+
+  .footer {
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>烟台 · 自驾带狗之旅</h1>
+  <div class="sub">8.9 — 8.14 · 3人 + 2🐕</div>
+</div>
+
+<div class="section">
+
+<!-- 1. 出门前检查（默认展开） -->
+<div class="card">
+  <div class="card-header open" onclick="toggle(this)">
+    <span><span class="icon">🚪</span>出门前检查</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body show">
+    <div class="card-content">
+      <ul class="checklist" data-group="before">
+        <li><input type="checkbox"><span>关闭所有门窗</span></li>
+        <li><input type="checkbox"><span>关煤气总阀</span></li>
+        <li><input type="checkbox"><span>检查水龙头</span></li>
+        <li><input type="checkbox"><span>倒垃圾</span></li>
+        <li><input type="checkbox"><span>出发前加满油 → 中油石化26站</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 2. 住宿信息 -->
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <span><span class="icon">🏠</span>住宿信息</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body">
+    <div class="card-content">
+      <h3>贝丽美宿（福柳新居）</h3>
+      <div class="info-grid">
+        <span class="label">费用</span><span>¥1389/5晚 + ¥100押金</span>
+        <span class="label">入住</span><span>14:00入住 / 12:00退房</span>
+        <span class="label">户型</span><span>88m² · 2居2厅1厨1卫 · 两间1.8m大床</span>
+        <span class="label">设施</span><span>厨房、冰箱、洗衣机、烧烤器具、投影仪、游戏机</span>
+        <span class="label">停车</span><span>5元/24h封顶</span>
+        <span class="label">带狗</span><span>✅ 已确认OK</span>
+        <span class="label">周边</span><span>楼下家家悦超市，3.5km八角农贸</span>
+      </div>
+      <div style="margin-top:14px">
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.178635,37.560020&name=福柳新居北门">📍 导航到民宿</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 8/9 出发日（默认展开） -->
+<div class="card">
+  <div class="card-header open" onclick="toggle(this)">
+    <span><span class="badge badge-teal">8/9 六</span> 出发日</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body show">
+    <div class="card-banner" style="background-image:url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&h=300&fit=crop')"></div>
+    <div class="card-content">
+
+      <div class="callout warn">
+        <span class="callout-icon">🚗</span>
+        <div class="callout-text">
+          <b>驾驶注意</b><br>
+          · 无ETC，走人工通道<br>
+          · 天气：济宁多云，烟台小雨，备好雾灯<br>
+          · 节奏：泰山1.5h → 淄博1.5h → 莱州2h → 到达1.5h<br>
+          · 每停一次让狗活动5-10min<br>
+          · 8/10 小雨 31°C · 8/11 小雨转阴 30°C
+        </div>
+      </div>
+
+      <ul class="timeline">
+        <li><span class="time">9:00</span> 出发，顺路优惠加油</li>
+        <li>济宁 → G1511日兰 → G3京台 → G22青兰 → S29滨莱 → G20青银 → G18荣乌 → 古现立交下</li>
+        <li><span class="time">~16:00-17:00</span> 到达福柳新居（7-8h车程）</li>
+      </ul>
+
+      <h3>⛽ 出发前优惠加油</h3>
+      <div class="stop-card">
+        <div class="stop-title">⭐ 济宁中油石化第26站</div>
+        <div class="stop-desc">任城大道 · 距家4.2km · 顺路去高速</div>
+        <div class="text-sm">92# 优惠¥0.33/L → <b>¥7.20/L</b>（国标¥7.93）</div>
+        <div class="callout info" style="margin-top:8px">
+          <span class="callout-icon">💡</span>
+          <div class="callout-text">高德App「优惠加油」下单，到站选油号枪号支付</div>
+        </div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=116.624678,35.439748&name=济宁中油石化第二十六加油站">📍 导航加油</a>
+      </div>
+
+      <h3>⛽ 沿途服务区</h3>
+
+      <div class="fuel-stage">
+        <div class="stage-title">第一段：济宁→泰山 <span class="badge badge-teal">129km / 1.5h</span></div>
+        <div class="fuel-item"><span class="text-sm" style="color:var(--text-secondary)">·</span><div>宁阳开元服务区 <span class="svc-info">🚻 <s>⛽</s>无加油站 🍜</span></div></div>
+        <div class="fuel-item"><span class="star">⭐</span><div><b>泰山服务区</b> · 油号最全<span class="svc-info">🚻 ⛽中石化92/95/98/0# 🍜</span><a class="nav-btn primary" href="https://uri.amap.com/marker?position=117.257449,36.131356&name=中石化泰山服务区加油站" style="margin-top:6px">📍 导航</a></div></div>
+      </div>
+
+      <div class="fuel-stage">
+        <div class="stage-title">第二段：泰山→淄博 <span class="badge badge-teal">141km / 1.5h</span></div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">·</span><div>莱芜西服务区 <span class="svc-info">🚻 ⛽ 🍜</span></div></div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">·</span><div>莱芜服务区 <span class="svc-info">🚻 ⛽ 🍜</span></div></div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">·</span><div>博山停车区 <span class="svc-info">🚻 ⛽ 🍜</span></div></div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">·</span><div>文昌湖服务区 <span class="svc-info">🚻 ⛽ 🍜</span></div></div>
+        <div class="fuel-item"><span class="star">⭐</span><div><b>淄博服务区</b> · 半程加油<span class="svc-info">🚻 ⛽92/95/0# 🍜</span><a class="nav-btn primary" href="https://uri.amap.com/marker?position=118.070431,36.861202&name=淄博服务区加油站" style="margin-top:6px">📍 导航</a></div></div>
+      </div>
+
+      <div class="fuel-stage">
+        <div class="stage-title">第三段：淄博→莱州 <span class="badge badge-teal">206km / 2h</span></div>
+        <div class="callout danger" style="margin:0 0 8px 0">
+          <span class="callout-icon">⚠️</span>
+          <div class="callout-text">寿光东服务区建设中无加油站！青州→潍坊北 85km无油</div>
+        </div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">·</span><div>青州服务区 <span class="svc-info">🚻 ⛽ 🍜</span></div></div>
+        <div class="fuel-item"><span style="color:#d63b3b">⚠</span><div>寿光东服务区 <span class="svc-info">🚻 <s>⛽</s>建设中 <s>🍜</s></span></div></div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">备</span><div><b>潍坊北服务区</b><span class="svc-info">🚻 ⛽中石化 🍜</span><a class="nav-btn primary" href="https://uri.amap.com/marker?position=119.222521,36.972312&name=中石化潍坊北服务区加油站" style="margin-top:6px">📍 导航</a></div></div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">·</span><div>昌邑停车区 <span class="svc-info">🚻 ⛽92/0# 🍜</span></div></div>
+        <div class="fuel-item"><span class="star">⭐</span><div><b>莱州服务区</b> · 加满跑完最后160km<span class="svc-info">🚻 ⛽中石油92/0# 🍜</span><a class="nav-btn primary" href="https://uri.amap.com/marker?position=120.001107,37.162600&name=中石油莱州服务区加油站" style="margin-top:6px">📍 导航</a></div></div>
+      </div>
+
+      <div class="fuel-stage">
+        <div class="stage-title">第四段：莱州→烟台 <span class="badge badge-teal">160km / 1.5h</span></div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">备</span><div><b>招远服务区</b><span class="svc-info">🚻 ⛽中石油92/0# 🍜</span><a class="nav-btn primary" href="https://uri.amap.com/marker?position=120.291365,37.444952&name=中石油招远服务区加油站" style="margin-top:6px">📍 导航</a></div></div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">·</span><div>蓬莱服务区 <span class="svc-info">🚻 ⛽ 🍜</span></div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 4. 8/10 金沙滩 -->
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <span><span class="badge badge-teal">8/10 日</span> 金沙滩半日</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body">
+    <div class="card-banner" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=300&fit=crop')"></div>
+    <div class="card-content">
+
+      <div class="callout warn">
+        <span class="callout-icon">🌧️</span>
+        <div class="callout-text">小雨 31°C</div>
+      </div>
+
+      <ul class="timeline">
+        <li><span class="time">上午</span> 休整，楼下家家悦采购</li>
+        <li><span class="time">下午</span> 金沙滩由西往东自驾（分3停）</li>
+        <li><span class="time">傍晚</span> 天马栈桥看日落</li>
+        <li><span class="time">晚上</span> 大本营烧烤 或 民宿自己做</li>
+      </ul>
+
+      <h3>🅿️ 金沙滩3停攻略（11.5km全线）</h3>
+
+      <div class="stop-card">
+        <div class="stop-title">① 天马栈桥</div>
+        <div class="stop-desc">赶海踩点 + 看海 + 设计感栈桥</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.182975,37.584086&name=天马栈桥">📍 天马栈桥</a>
+        <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.183016,37.582860&name=天马栈桥停车场">🅿️ 停车场</a>
+      </div>
+
+      <div class="stop-card">
+        <div class="stop-title">② 时光塔 → 孤独的鲸 → 天空之约</div>
+        <div class="stop-desc">扬帆广场（章鱼滑梯·免费）→ 时光塔（外面拍照·❌狗不能进）→ 孤独的鲸（退潮挖贝壳）→ 天空之约</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.221982,37.575495&name=时光塔">📍 时光塔</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.229066,37.575103&name=孤独的鲸">📍 孤独的鲸</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.240230,37.573251&name=天空之约">📍 天空之约</a>
+        <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.221325,37.574675&name=时光塔地上停车场">🅿️ 停车场</a>
+      </div>
+
+      <div class="stop-card">
+        <div class="stop-title">③ 恋烟台礼堂 → 后沙 → 海螺广场</div>
+        <div class="stop-desc">恋烟台礼堂（⚠️被影楼承包·外围拍）→ 后沙广场（海上观景台超出片）→ 海螺广场+夹河大桥（赶海🦀）</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.269968,37.574565&name=恋烟台礼堂">📍 恋烟台礼堂</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.279792,37.575495&name=后沙广场">📍 后沙广场</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.297522,37.575546&name=海螺广场">📍 海螺广场</a>
+        <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.269968,37.574&name=万泰金沙汇停车场">🅿️ 停车场</a>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">🛵</span>
+        <div class="callout-text"><b>租电动三轮八嘎车</b>：天马栈桥/时光塔附近扫码租，狗子可以坐，烟台不需D证</div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-icon">⏰</span>
+        <div class="callout-text">时光塔入馆 9:00-19:00（18:30停入），需提前预约</div>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">🌧️</span>
+        <div class="callout-text"><b>雨天备选</b>：鱼鸟河公园遛狗 + 民宿投影<br>
+          <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.564040,37.396345&name=鱼鸟河公园" style="margin-top:6px">📍 鱼鸟河公园</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 5. 8/11 芝罘区 -->
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <span><span class="badge badge-coral">8/11 一</span> 芝罘区逛吃</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body">
+    <div class="card-banner" style="background-image:url('https://images.unsplash.com/photo-1464817739973-0128fe77aed1?w=800&h=300&fit=crop')"></div>
+    <div class="card-content">
+
+      <div class="callout warn">
+        <span class="callout-icon">🌤️</span>
+        <div class="callout-text">小雨转阴 30°C</div>
+      </div>
+
+      <ul class="timeline">
+        <li><span class="time">上午</span> 月亮湾（18-20min车程）</li>
+        <li><span class="time">下午</span> 虹口1920（✅带狗）→ 所城里/朝阳街（✅带狗）</li>
+        <li><span class="time">逛吃</span> 广兴果园🍎 苹果汁 + 苹果冰激凌 + 特产</li>
+        <li><span class="time">晚饭</span> 赶海儿海鲜市集 或 民宿自己做</li>
+      </ul>
+
+      <div style="margin-top:14px">
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.432033,37.534699&name=月亮湾">📍 月亮湾</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.412742,37.538063&name=虹口1920">📍 虹口1920</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.401993,37.544322&name=广兴果园朝阳街店">📍 广兴果园</a>
+        <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.397957,37.535142&name=所城里停车场">🅿️ 所城里停车</a>
+      </div>
+
+      <div class="callout warn" style="margin-top:14px">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text">
+          小崔烧烤不适合带大狗（室内小、室外过道窄）<br>
+          ❌ 烟台山景区不让带狗，跳过<br>
+          ⚠️ 虹口旁边海滨广场不让带狗
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 6. 8/12 芝罘半日游 -->
+<div class="card">
+  <div class="card-header open" onclick="toggle(this)">
+    <span><span class="badge badge-coral">8/12 二</span> 芝罘半日游 ⛵</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body show">
+    <div class="card-banner" style="background-image:url('https://images.unsplash.com/photo-1534430480872-3498386e7856?w=800&h=300&fit=crop')"></div>
+    <div class="card-content">
+
+      <div class="callout info">
+        <span class="callout-icon">🗺️</span>
+        <div class="callout-text"><b>路线逻辑：先跑最远，往回收，不走回头路</b><br>
+        民宿→渔人码头(最远)→月亮湾→东炮台→所城里→帆船(最近)→回家</div>
+      </div>
+
+      <ul class="timeline">
+        <li><span class="time">3:00</span> 出发，开车去芝罘（~50min）</li>
+        <li><span class="time">3:50</span> 到所城里停车场，坐17路双层巴士→渔人码头</li>
+        <li><span class="time">~4:15</span> <b>渔人码头</b>：千与千寻铁轨🚃 + 滨海木栈道 + 欧式建筑群</li>
+        <li><span class="time">~4:45</span> 17路回→<b>月亮湾</b>下车，拍月亮老人雕塑</li>
+        <li><span class="time">~5:00</span> 步行5min→<b>东炮台</b>：炮台遗址 + 海景（18:30关门）</li>
+        <li><span class="time">~5:15</span> 步行5min→<b>海豹湾</b>（30元·17:30停入·看情况去）</li>
+        <li><span class="time">~5:40</span> 17路回所城里</li>
+        <li><span class="time">~5:55</span> <b>所城里</b>古巷 + <b>朝阳街</b> + <b>广兴果园</b>🍎</li>
+        <li><span class="time">~6:30</span> 走到帆船码头，坐<b>芝罘湾大帆船⛵</b>日落航次（~40min）</li>
+        <li><span class="time">~7:10</span> 下船取车回家</li>
+      </ul>
+
+      <div class="callout info">
+        <span class="callout-icon">🚌</span>
+        <div class="callout-text"><b>17路双层巴士</b>贯通全线：朝阳街→月亮湾→东炮台→东山栈桥→渔人码头，不堵车还能看海景！</div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-icon">⛵</span>
+        <div class="callout-text"><b>帆船航次</b>：固定13/14/15/16/17点，日落16:30/17:00。8月日落~19:00，可能有18点班（建议到了再问）<br>
+        航线：芝罘湾→太平湾→烟台山→滨海广场→月亮湾沿线，全程40min</div>
+      </div>
+
+      <h3>📍 导航</h3>
+      <div style="margin-top:8px">
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.398626,37.536545&name=所城里停车场">🅿️ 所城里停车场</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.452367,37.519283&name=烟台海昌渔人码头">📍 渔人码头</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.432033,37.534699&name=月亮湾">📍 月亮湾</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.436541,37.534003&name=东炮台公园">📍 东炮台</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.398626,37.536545&name=所城里">📍 所城里</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.401993,37.544322&name=广兴果园朝阳街店">📍 广兴果园🍎</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.390810,37.545275&name=芝罘湾大帆船码头">⛵ 帆船码头</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 7. 8/13 赶海日 -->
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <span><span class="badge badge-coral">8/13 三</span> 赶海大日 🦀</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body">
+    <div class="card-banner" style="background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800&h=300&fit=crop')"></div>
+    <div class="card-content">
+
+      <div class="callout info" style="text-align:center;font-size:15px;font-weight:600">
+        <span class="callout-icon">🌊</span>
+        <div class="callout-text">潮汐95分！大潮 · 最低水位0.39m<br>13:00-16:30 · 降温28°C</div>
+      </div>
+
+      <ul class="timeline">
+        <li><span class="time">上午</span> 睡懒觉 + 准备赶海装备</li>
+        <li><span class="time">13:00-16:30</span> 金沙滩礁石区全力赶海</li>
+        <li><span class="time">晚上</span> 收拾行李 + 民宿烧烤告别局</li>
+      </ul>
+
+      <h3>🦀 赶海地点（优先级排序）</h3>
+      <div class="text-sm" style="line-height:2">
+        ① 夹河大桥（螃蟹超多 · 礁石锋利注意安全）<br>
+        ② 海螺广场<br>
+        ③ 天马栈桥
+      </div>
+      <div style="margin-top:12px">
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.297522,37.575546&name=海螺广场">📍 海螺广场</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.182975,37.584086&name=天马栈桥">📍 天马栈桥</a>
+        <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.269968,37.574&name=万泰金沙汇停车场">🅿️ 停车场</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 8. 8/14 回程 -->
+<div class="card">
+  <div class="card-header open" onclick="toggle(this)">
+    <span><span class="badge badge-coral">8/14 四</span> 回程 🏠</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body show">
+    <div class="card-banner" style="background-image:url('https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?w=800&h=300&fit=crop')"></div>
+    <div class="card-content">
+
+      <div class="callout warn">
+        <span class="callout-icon">🌧️</span>
+        <div class="callout-text"><b>全程有雨！</b>烟台小雨31°C → 济宁小雨30°C<br>近光灯+雾灯，车距拉大，大车溅水快速通过</div>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">🗺️</span>
+        <div class="callout-text"><b>回程路线（和来时不同！）</b><br>
+        G15沈海高速南下 → 日照枢纽转G1511日兰高速西行 → 兖州下 → 济宁<br>
+        <b>582km / ~6h</b></div>
+      </div>
+
+      <ul class="timeline">
+        <li><span class="time">上午</span> 收拾行李，检查民宿（别落东西！）</li>
+        <li><span class="time">11:30</span> 出发加油 → 中国石油马家站（民宿1.5km）</li>
+        <li><span class="time">12:00前</span> 退房，上G15沈海高速</li>
+        <li><span class="time">~15:00</span> 中段休息加油（约3h / 300km处）</li>
+        <li><span class="time">~18:00</span> 到家 🏠</li>
+      </ul>
+
+      <h3>🚗 驾驶节奏（4段）</h3>
+      <div class="fuel-stage">
+        <div class="stage-title">第一段 <span class="badge badge-teal">G15沈海高速南下 · ~2h</span></div>
+        <div class="text-sm">烟台→潍坊方向，走2小时后找服务区休息+加油</div>
+      </div>
+      <div class="fuel-stage">
+        <div class="stage-title">第二段 <span class="badge badge-teal">G15继续南下 · ~1h</span></div>
+        <div class="text-sm">继续南下到日照枢纽立交</div>
+      </div>
+      <div class="fuel-stage">
+        <div class="stage-title">第三段 <span class="badge badge-teal">日照转G1511日兰高速西行 · ~2.5h</span></div>
+        <div class="text-sm">日照枢纽转G1511日兰高速向西，经临沂、费县</div>
+      </div>
+      <div class="fuel-stage">
+        <div class="stage-title">第四段 <span class="badge badge-teal">兖州下高速→济宁 · ~30min</span></div>
+        <div class="text-sm">兖州互通立交下，走崇德大道回家</div>
+      </div>
+
+      <h3>⛽ 回程加油</h3>
+      <div class="fuel-stage">
+        <div class="fuel-item"><span class="star">①</span><div><b>出发前：中国石油马家站</b>（民宿1.5km · 24h · 加满）<br><a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.179242,37.571236&name=中国石油马家加油站" style="margin-top:6px">📍 导航加油</a></div></div>
+        <div class="fuel-item"><span style="color:var(--text-secondary)">备</span><div>中国石化岷山路站（2km · 24h）<br><a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.195841,37.561750&name=中国石化岷山路加油站" style="margin-top:6px">📍 备选</a></div></div>
+        <div class="fuel-item"><span class="star">②</span><div><b>中段：G15沿途服务区</b>（开2h后，油量<1/2就加）</div></div>
+        <div class="fuel-item"><span class="star">③</span><div><b>如需：G1511沿途服务区</b>（临沂附近，快到了再加一次）</div></div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-text">
+          <b>回程注意</b><br>
+          · 无ETC走人工通道，备好现金<br>
+          · 全程有雨，车速别超100<br>
+          · 每2h停一次，让狗下来活动<br>
+          · 别忘了检查：充电宝、数据线、狗玩具、浴巾、涉水鞋<br>
+          · 退房前拍照留证（押金100退还）
+        </div>
+      </div>
+
+      <h3>📋 退房检查</h3>
+      <ul class="checklist" data-group="checkout">
+        <li><input type="checkbox"><span>检查两间卧室（抽屉、床底、枕头下）</span></li>
+        <li><input type="checkbox"><span>检查卫生间（洗漱用品、毛巾）</span></li>
+        <li><input type="checkbox"><span>检查厨房冰箱（别留食材）</span></li>
+        <li><input type="checkbox"><span>充电宝、数据线、充电头</span></li>
+        <li><input type="checkbox"><span>狗子装备（碗、牵引绳、玩具、疫苗本）</span></li>
+        <li><input type="checkbox"><span>拍照留证（房间状态·退押金用）</span></li>
+        <li><input type="checkbox"><span>垃圾带走，关好门窗</span></li>
+        <li><input type="checkbox"><span>出发前加满油 → 马家站</span></li>
+      </ul>
+
+    </div>
+  </div>
+</div>
+
+<!-- 9. 餐饮推荐 -->
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <span><span class="icon">🍽️</span>餐饮推荐</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body">
+    <div class="card-content">
+
+      <div class="food-card" style="background:var(--primary-light)">
+        <div class="food-name">⭐ 小韩火锅 <span class="badge badge-teal">帖子推荐一周3次</span></div>
+        <div class="food-area">开发区武汉大街 · 距民宿10km/19min</div>
+        <div class="food-desc">海鲜火锅 · 农夫山泉锅底 · 人均70-80 · 院内免费停车</div>
+        <div class="food-desc">🐕 <b>宠物超友好！</b></div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.115254,37.621218&name=小韩火锅" style="margin-top:8px">📍 导航</a>
+      </div>
+
+      <div class="food-card">
+        <div class="food-name">🍎 广兴果园</div>
+        <div class="food-area">朝阳街54-55号（8/11逛所城里顺路）</div>
+        <div class="food-desc">苹果汁 · 苹果冰激凌 · 特产苹果干/苹果醋</div>
+        <div class="food-desc">🐕 巷子里可带狗</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.401993,37.544322&name=广兴果园朝阳街店" style="margin-top:8px">📍 导航</a>
+      </div>
+
+      <div class="food-card">
+        <div class="food-name">大本营烧烤</div>
+        <div class="food-area">开发区甬江一支路</div>
+        <div class="food-desc">本地烧烤</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.230917,37.543540&name=大本营烧烤" style="margin-top:8px">📍 导航</a>
+      </div>
+
+      <div class="food-card">
+        <div class="food-name">鸿福海鲜饺子馆</div>
+        <div class="food-area">开发区永福园路</div>
+        <div class="food-desc">鲅鱼饺子</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.276662,37.528175&name=鸿福海鲜饺子馆" style="margin-top:8px">📍 导航</a>
+      </div>
+
+      <div class="food-card">
+        <div class="food-name">小崔烧烤</div>
+        <div class="food-area">芝罘区</div>
+        <div class="food-desc">⚠️ 不适合带大型犬（室内小 · 室外过道窄）</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.411791,37.534457&name=小崔烧烤" style="margin-top:8px">📍 导航</a>
+      </div>
+
+      <div class="food-card">
+        <div class="food-name">八角农贸市场 · 民宿自己做</div>
+        <div class="food-area">距民宿3.5km / 楼下家家悦</div>
+        <div class="food-desc">有厨房+烧烤器具，买海鲜自己做</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.114619,37.627841&name=八角农贸市场" style="margin-top:8px">📍 八角农贸</a>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.179417,37.556073&name=家家悦超市">📍 家家悦</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 10. 宠物友好地图 -->
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <span><span class="icon">🐕</span>宠物友好地图</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body">
+    <div class="card-content">
+
+      <h3>✅ 可以带狗</h3>
+
+      <div class="pet-card yes">
+        <div class="pet-card-name">✅ 金沙滩海滨公园（可放开跑）</div>
+        <div style="margin-top:8px">
+          <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.229066,37.575103&name=金沙滩海滨公园">📍 导航</a>
+          <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.221325,37.574675&name=时光塔停车场">🅿️ 停车场</a>
+        </div>
+      </div>
+
+      <div class="pet-card yes">
+        <div class="pet-card-name">✅ 金沙滩湿地公园（海钓🎣）</div>
+        <div style="margin-top:8px">
+          <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.164818,37.590414&name=金沙滩湿地公园">📍 导航</a>
+          <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.163354,37.589597&name=金沙滩湿地公园停车场">🅿️ 停车场</a>
+        </div>
+      </div>
+
+      <div class="pet-card yes">
+        <div class="pet-card-name">✅ 孤独的鲸</div>
+        <div style="margin-top:8px">
+          <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.229066,37.575103&name=孤独的鲸">📍 导航</a>
+        </div>
+      </div>
+
+      <div class="pet-card yes">
+        <div class="pet-card-name">✅ 天马栈桥</div>
+        <div style="margin-top:8px">
+          <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.182975,37.584086&name=天马栈桥">📍 导航</a>
+          <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.183016,37.582860&name=天马栈桥停车场">🅿️ 停车场</a>
+        </div>
+      </div>
+
+      <div class="pet-card yes">
+        <div class="pet-card-name">✅ 所城里大街</div>
+        <div style="margin-top:8px">
+          <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.397957,37.535142&name=所城里停车场">🅿️ 停车场</a>
+        </div>
+      </div>
+
+      <div class="pet-card yes">
+        <div class="pet-card-name">✅ 虹口1920街区</div>
+        <div class="pet-card-note">⚠️ 旁边海滨广场不行</div>
+        <div style="margin-top:8px">
+          <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.412742,37.538063&name=虹口1920">📍 导航</a>
+        </div>
+      </div>
+
+      <div class="pet-card yes">
+        <div class="pet-card-name">✅ 渔人码头</div>
+        <div style="margin-top:8px">
+          <a class="nav-btn outline" href="https://uri.amap.com/marker?position=121.451729,37.520277&name=渔人码头停车场">🅿️ 停车场</a>
+        </div>
+      </div>
+
+      <div class="pet-card yes">
+        <div class="pet-card-name">✅ 鱼鸟河公园</div>
+        <div style="margin-top:8px">
+          <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.564040,37.396345&name=鱼鸟河公园">📍 导航</a>
+        </div>
+      </div>
+
+      <div class="pet-card yes">
+        <div class="pet-card-name">✅ 幸福岸线海滨公园</div>
+      </div>
+
+      <h3 style="margin-top:20px">❌ 不能带狗</h3>
+
+      <div class="callout warn">
+        <span class="callout-icon">🚫</span>
+        <div class="callout-text">
+          时光塔广场（被驱赶）<br>
+          烟台山景区<br>
+          烟台美术馆前广场<br>
+          虹口旁海滨广场
+        </div>
+      </div>
+
+      <h3 style="margin-top:20px">⚠️ 注意事项</h3>
+
+      <div class="callout warn">
+        <span class="callout-icon">🐾</span>
+        <div class="callout-text">
+          · 早6点前/晚6点后管得松<br>
+          · 中午沙子烫，避免带狗上沙滩<br>
+          · 热天让狗在车里吹空调<br>
+          · 萨摩下海后必须吹干（防皮肤病）<br>
+          · 别让狗喝海水（会拉肚子）<br>
+          · 礁石区注意狗爪划伤<br>
+          · 服务区遛狗必须牵绳
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 11. 日常生活 -->
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <span><span class="icon">🛒</span>日常生活</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body">
+    <div class="card-content">
+
+      <div style="padding:10px 0">
+        <div style="font-weight:600;font-size:14px">家家悦超市</div>
+        <div style="font-size:13px;color:var(--text-secondary)">楼下</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.179417,37.556073&name=家家悦超市" style="margin-top:6px">📍 导航</a>
+      </div>
+
+      <div style="padding:10px 0">
+        <div style="font-weight:600;font-size:14px">八角农贸市场</div>
+        <div style="font-size:13px;color:var(--text-secondary)">3.5km · 买海鲜</div>
+        <a class="nav-btn primary" href="https://uri.amap.com/marker?position=121.114619,37.627841&name=八角农贸市场" style="margin-top:6px">📍 导航</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 12. 物品清单 -->
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <span><span class="icon">🎒</span>物品清单</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body">
+    <div class="card-content">
+
+      <h3>🐕 狗子装备</h3>
+      <ul class="checklist" data-group="dog">
+        <li><input type="checkbox"><span>狗粮</span></li>
+        <li><input type="checkbox"><span>狗零食</span></li>
+        <li><input type="checkbox"><span>水碗 + 食物碗</span></li>
+        <li><input type="checkbox"><span>拾便袋×50</span></li>
+        <li><input type="checkbox"><span>尿垫×8</span></li>
+        <li><input type="checkbox"><span>车载垫</span></li>
+        <li><input type="checkbox"><span>定位器</span></li>
+        <li><input type="checkbox"><span>牵引绳</span></li>
+        <li><input type="checkbox"><span>毛巾（擦狗用）</span></li>
+        <li><input type="checkbox"><span>玩具</span></li>
+        <li><input type="checkbox"><span>疫苗本</span></li>
+        <li><input type="checkbox"><span>制霉菌素（抹耳朵）</span></li>
+        <li><input type="checkbox"><span>碘伏+棉签（狗爪划伤用）</span></li>
+        <li><input type="checkbox"><span>滚筒毛刷（清理狗毛）</span></li>
+        <li><input type="checkbox"><span>驱虫药</span></li>
+        <li><input type="checkbox"><span>狗泳衣 📦快递寄住宿</span></li>
+      </ul>
+
+      <h3>👤 个人用品</h3>
+      <ul class="checklist" data-group="personal">
+        <li><input type="checkbox"><span>身份证、驾驶证、行驶证</span></li>
+        <li><input type="checkbox"><span>眼镜</span></li>
+        <li><input type="checkbox"><span>墨镜</span></li>
+        <li><input type="checkbox"><span>现金200+</span></li>
+        <li><input type="checkbox"><span>充电宝×2 + 数据线 + 充电头</span></li>
+        <li><input type="checkbox"><span>电脑</span></li>
+        <li><input type="checkbox"><span>护颈枕 / 腰靠</span></li>
+        <li><input type="checkbox"><span>浴巾</span></li>
+        <li><input type="checkbox"><span>防晒霜 📦快递寄住宿</span></li>
+        <li><input type="checkbox"><span>基础病药物</span></li>
+        <li><input type="checkbox"><span>常备药（晕车药、止泻、创可贴、碘伏、棉签）</span></li>
+        <li><input type="checkbox"><span>无比滴（蚊虫叮）</span></li>
+        <li><input type="checkbox"><span>免洗洗手液</span></li>
+        <li><input type="checkbox"><span>衣服（每人2-3套日常+1睡衣+1外套）</span></li>
+        <li><input type="checkbox"><span>鞋（每人运动鞋+洞洞鞋）</span></li>
+        <li><input type="checkbox"><span>泳衣 / 可湿短裤</span></li>
+        <li><input type="checkbox"><span>洗漱（牙膏小样、电动牙刷、卸妆油、护肤品、化妆品、头绳）</span></li>
+      </ul>
+
+      <h3>🚗 车内 / 出行</h3>
+      <ul class="checklist" data-group="car">
+        <li><input type="checkbox"><span>车载手机支架</span></li>
+        <li><input type="checkbox"><span>一次性EVA雨衣×3</span></li>
+        <li><input type="checkbox"><span>折叠伞×2</span></li>
+        <li><input type="checkbox"><span>一箱水</span></li>
+        <li><input type="checkbox"><span>两个马扎</span></li>
+        <li><input type="checkbox"><span>腰靠 / 抱枕</span></li>
+        <li><input type="checkbox"><span>垃圾袋</span></li>
+        <li><input type="checkbox"><span>路上零食（水果、饮品、牛肉干）</span></li>
+        <li><input type="checkbox"><span>湿厕纸</span></li>
+        <li><input type="checkbox"><span>纸巾 + 湿巾</span></li>
+        <li><input type="checkbox"><span>密封袋 / 大塑料袋（装湿衣服）</span></li>
+        <li><input type="checkbox"><span>空矿泉水瓶几个（海边给狗冲脚）</span></li>
+        <li><input type="checkbox"><span>车载充电头</span></li>
+      </ul>
+
+      <h3>🏖️ 到烟台买</h3>
+      <ul class="checklist" data-group="yantai">
+        <li><input type="checkbox"><span>螃蟹夹 + 手套（住宿有桶和铲子）</span></li>
+        <li><input type="checkbox"><span>硬底涉水鞋×1-2双（赶海礁石用）</span></li>
+        <li><input type="checkbox"><span>烧烤/做饭食材（楼下家家悦）</span></li>
+      </ul>
+
+    </div>
+  </div>
+</div>
+
+<!-- 13. 待办 -->
+<div class="card">
+  <div class="card-header" onclick="toggle(this)">
+    <span><span class="icon">✅</span>待办</span>
+    <span class="arrow">∨</span>
+  </div>
+  <div class="card-body">
+    <div class="card-content">
+      <ul class="checklist" data-group="todo">
+        <li><input type="checkbox"><span>问主驾车况</span></li>
+        <li><input type="checkbox"><span>联系民宿客服</span></li>
+        <li><input type="checkbox"><span>给狗滴驱虫药</span></li>
+        <li><input type="checkbox"><span>出发前加油 → 中油石化26站</span></li>
+        <li><input type="checkbox"><span>校验核对清单</span></li>
+        <li><input type="checkbox"><span>出发！🚗</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  烟台自驾攻略 · 2026.8.9-14<br>
+  最后更新：8/13 · 点导航按钮直接跳高德App
+</div>
+
+<script>
+function toggle(el) {
+  el.classList.toggle('open');
+  var body = el.nextElementSibling;
+  body.classList.toggle('show');
+}
+
+// Checkbox 状态保存到 localStorage
+(function() {
+  var KEY = 'yt-v4';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+
+  document.querySelectorAll('.checklist[data-group]').forEach(function(ul) {
+    var group = ul.getAttribute('data-group');
+    ul.querySelectorAll('input[type="checkbox"]').forEach(function(cb, i) {
+      var id = group + '-' + i;
+      if (saved[id] !== undefined) cb.checked = saved[id];
+      if (cb.checked) cb.parentElement.classList.add('checked');
+    });
+  });
+
+  document.addEventListener('change', function(e) {
+    if (e.target.type !== 'checkbox') return;
+    var li = e.target.parentElement;
+    var ul = e.target.closest('.checklist[data-group]');
+    if (!ul) return;
+    if (e.target.checked) { li.classList.add('checked'); }
+    else { li.classList.remove('checked'); }
+
+    var state = {};
+    document.querySelectorAll('.checklist[data-group]').forEach(function(u) {
+      var g = u.getAttribute('data-group');
+      u.querySelectorAll('input[type="checkbox"]').forEach(function(c, j) {
+        state[g + '-' + j] = c.checked;
+      });
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+  });
+})();
+
+// 拦截高德导航链接，唤起App
+document.addEventListener('click', function(e) {
+  var link = e.target.closest('a[href*="uri.amap.com"]');
+  if (!link) return;
+  e.preventDefault();
+
+  var href = link.href;
+  var posMatch = href.match(/position=([0-9.]+),([0-9.]+)/);
+  var nameMatch = href.match(/name=([^&]*)/);
+  if (!posMatch) { window.location.href = href; return; }
+
+  var lng = posMatch[1], lat = posMatch[2];
+  var name = nameMatch ? decodeURIComponent(nameMatch[1]) : '目的地';
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  var nativeUrl;
+  if (isIOS) {
+    nativeUrl = 'iosamap://viewMap?sourceApplication=烟台攻略&poiname=' +
+      encodeURIComponent(name) + '&lat=' + lat + '&lon=' + lng + '&dev=0';
+  } else {
+    nativeUrl = 'androidamap://viewMap?sourceApplication=烟台攻略&poiname=' +
+      encodeURIComponent(name) + '&lat=' + lat + '&lon=' + lng + '&dev=0';
+  }
+
+  var start = Date.now();
+  window.location.href = nativeUrl;
+  setTimeout(function() {
+    if (Date.now() - start < 1200) {
+      window.location.href = href;
+    }
+  }, 500);
+});
+</script>
+
+</body>
+</html>
